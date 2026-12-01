@@ -3,7 +3,7 @@ BMHD Command-Line Interface (CLI).
 
 Commands:
 - bmhd evaluate: Evaluate scenarios, run benchmark comparisons (Mode A & Mode B), print metrics tables.
-- bmhd studio: Export and/or launch the interactive 3D WebGL/Canvas Portable Studio workstation.
+- bmhd studio: Export and/or launch the interactive 3D HTML5 Canvas Portable Studio workstation.
 - bmhd verify-theorems: Runtime validation of machine-checked OcclusionTriad.lean theorems (Theorems 2.1–2.9).
 - bmhd stream: Out-of-core field volume memmap streaming with Beltrami exterior-curl downsampling (< 35 MB heap).
 """
@@ -249,9 +249,9 @@ def cmd_evaluate(args: argparse.Namespace) -> int:
 
 
 def cmd_studio(args: argparse.Namespace) -> int:
-    """Export or launch the zero-install WebGL 3D Portable Studio."""
+    """Export or launch the zero-install HTML5 Canvas 3D Portable Studio."""
     _print_header(
-        "BMHD Portable WebGL Studio",
+        "BMHD Portable HTML5 Canvas Studio",
         "Zero-install dark-mode 3D stellarator & tokamak flux-surface workstation",
     )
 
@@ -388,7 +388,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     sub_eval.set_defaults(func=cmd_evaluate)
 
     # studio
-    sub_studio = subparsers.add_parser("studio", help="Export or launch WebGL Portable Studio")
+    sub_studio = subparsers.add_parser("studio", help="Export or launch HTML5 Canvas Portable Studio")
     sub_studio.add_argument("--export-html", default="studio/bmhd_portable_studio.html", help="Output HTML path")
     sub_studio.add_argument("--serve", action="store_true", help="Launch local Flask server")
     sub_studio.add_argument("--port", type=int, default=8080, help="Server port")

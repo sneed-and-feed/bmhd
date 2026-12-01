@@ -97,6 +97,12 @@ class IssanNonSymmetricEquilibriumEngine:
         x_arr = np.asarray(x, dtype=np.float64)
         y_arr = np.asarray(y, dtype=np.float64)
         z_arr = np.asarray(z, dtype=np.float64)
+        if (
+            (x_arr.size > 0 and not np.isfinite(x_arr).all())
+            or (y_arr.size > 0 and not np.isfinite(y_arr).all())
+            or (z_arr.size > 0 and not np.isfinite(z_arr).all())
+        ):
+            raise ValueError("Cartesian coordinates (x, y, z) must contain only finite values")
 
         if self.family == 1:
             a, b = self.a, self.b

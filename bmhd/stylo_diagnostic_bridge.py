@@ -114,13 +114,20 @@ def find_native_tracker_library() -> Optional[str]:
     Returns absolute path if found and readable, else None.
     """
     lib_name = _get_platform_lib_name()
-    candidates = [
-        os.path.join(os.path.dirname(__file__), lib_name),
-        os.path.join(os.path.dirname(__file__), "..", lib_name),
-        os.path.join(os.path.dirname(__file__), "..", "rust", "darksnail_tracker_rs", "target", "release", lib_name),
-        os.path.join(r"c:\Users\x\Documents\antigravity\stylo\rust\darksnail_tracker_rs\target\release", lib_name),
-        os.path.join(r"c:\Users\x\Documents\antigravity\darksnail\rust\darksnail_tracker_rs\target\release", lib_name),
-    ]
+    pkg_dir = os.path.dirname(os.path.abspath(__file__))
+    repo_root = os.path.dirname(pkg_dir)
+    workspace_root = os.path.dirname(repo_root)
+    candidates: List[str] = []
+    env_override = os.environ.get("STYLO_LIB_PATH", "").strip()
+    if env_override:
+        candidates.append(env_override)
+    candidates.extend([
+        os.path.join(pkg_dir, lib_name),
+        os.path.join(repo_root, lib_name),
+        os.path.join(repo_root, "rust", "darksnail_tracker_rs", "target", "release", lib_name),
+        os.path.join(workspace_root, "stylo", "rust", "darksnail_tracker_rs", "target", "release", lib_name),
+        os.path.join(workspace_root, "darksnail", "rust", "darksnail_tracker_rs", "target", "release", lib_name),
+    ])
     for c in candidates:
         abs_c = os.path.abspath(c)
         if os.path.exists(abs_c):

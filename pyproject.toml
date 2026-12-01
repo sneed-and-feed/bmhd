@@ -1,15 +1,43 @@
 [build-system]
-requires = ["setuptools>=68.0"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "bmhd"
 version = "0.4.0"
 description = "BMHD: Beltrami MHD & Non-Symmetric 3D Stellarator Engine - Standalone 3D/4D magnetohydrodynamic flux-surface solver, stepped-pressure Beltrami shell relaxer, and sparse diagnostic laser-chord tomography workstation powered by machine-checked OcclusionTriad.lean invariants"
-authors = [{ name = "Noah Cohen" }]
+authors = [
+    { name = "Noah Cohen" },
+]
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "CC0-1.0" }
+license = "CC0-1.0"
+license-files = ["LICENSE"]
+keywords = [
+    "mhd",
+    "stellarator",
+    "plasma-physics",
+    "beltrami-field",
+    "tomography",
+    "lean4",
+    "formal-verification",
+    "lie-algebra",
+    "discrete-morse-theory",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Typing :: Typed",
+]
 dependencies = [
     "torch>=2.0.0",
     "numpy>=1.24.0",
@@ -27,10 +55,15 @@ bmhd = "bmhd.cli:main"
 [project.urls]
 Homepage = "https://github.com/sneed-and-feed/bmhd"
 Repository = "https://github.com/sneed-and-feed/bmhd"
+Documentation = "https://github.com/sneed-and-feed/bmhd"
+Issues = "https://github.com/sneed-and-feed/bmhd/issues"
 
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["bmhd*"]
+
+[tool.setuptools.package-data]
+bmhd = ["py.typed"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

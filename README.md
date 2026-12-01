@@ -19,7 +19,7 @@ The `bmhd` package (`v0.4.0`, CC0-1.0 Public Domain) provides exact closed-form 
 
 It satisfies strict real-time control loop SWaP-C constraints:
 
-- **Real-Time SWaP-C Envelope:** Strict `< 35 MB` peak memory ceiling (`~2.33 MB` active working set: `1.42–1.60 MB` BMHD Z-slab + `692,416 B` Stylo static arena + `< 64 KB` bridge buffer) evaluated in $Z$ slabs (`chunk_z = 16`). Field volumes are streamed out-of-core via inline `np.memmap` windowing to fit in a 4 MB L2/L3 SRAM cache.
+- **Real-Time SWaP-C Envelope:** Strict `< 35 MB` peak memory ceiling (`~2.33 MB` active working set measured via Python `tracemalloc`: `1.42–1.60 MB` BMHD Z-slab + `692,416 B` Stylo static arena + `< 64 KB` bridge buffer) evaluated in $Z$ slabs (`chunk_z = 16`). Field volumes are streamed out-of-core via inline `np.memmap` windowing so the working set fits within a 4 MB L2/L3 SRAM cache budget.
 - **Machine-Checked Invariants:** Direct runtime enforcement of Theorems 2.1 to 2.9 from `formalization/OcclusionTriad.lean`:
   - Theorems 2.1 and 2.2: Exact skew-symmetry with `0.00e+0` residual and deterministic odd-parity vertical drift tie-breaking.
   - Theorems 2.3 and 2.6: Pointwise tangent orthogonality with float32 residual $\le 1.0\times 10^{-8}$ and zero radial flux escape across multi-step Poincare tracking.
@@ -52,7 +52,7 @@ bmhd evaluate --all --snr 20.0
 # 2. Verify all machine-checked Lean 4 theorems (Theorems 2.1 to 2.9)
 bmhd verify-theorems
 
-# 3. Export standalone zero-install HTML5/WebGL Portable Studio
+# 3. Export standalone zero-install HTML5 Canvas Portable Studio
 bmhd studio --export-html studio/bmhd_portable_studio.html
 
 # 4. Stream 3D field-cube out-of-core with peak heap < 35 MB
@@ -385,7 +385,7 @@ Evaluated via `python scripts/evaluate_bmhd.py` and exported to `results/bmhd_st
 | `01_issan_nonsym_solovev_tau0` | 1.000 | **0** | N/A | N/A | N/A |
 | `02_issan_sheared_elliptic_tau1` | 1.000 | **0** | N/A | N/A | N/A |
 | `03_spec_magnetic_island_chain` | 1.000 | **0** | N/A | N/A | N/A |
-| `04_tokamak_elm_pellet_4d` | 1.000 | **0** (vs 3 legacy) | **0.34 px** ($\le 0.80\text{ px}$) | N/A | N/A |
+| `04_tokamak_elm_pellet_4d` | 1.000 | 0 (vs 3 legacy) | 0.34 px ($\le 0.80\text{ px}$) | N/A | N/A |
 | `05_beltrami_plasma_spallation_torch` | 1.000 | **0** | N/A | **100.0%** | **0.6599** (target 0.6599) |
 | **Overall Engine Summary** | **1.000** | **0** (vs 6 legacy) | **0.34 px** | **100.0%** | **0.6599** |
 
@@ -411,17 +411,17 @@ In `v0.4.0`, `bmhd` couples directly into `toposnail` (`toposnail/stellarator_co
 \boldsymbol\sigma_{\mathrm{therm}} = \mathbf C_{\mathrm{TTI}} : \boldsymbol\alpha \Delta T, \qquad \mathbf C_{\mathrm{TTI}} = \mathbf M(\mathbf R_e) \mathbf C_{\mathrm{VTI}} \mathbf M(\mathbf R_e)^\top
 ```
 
-3. **Zero Trapped Cavities, 4-Stage CAD Export & BCM2712 Hardware Cache Assurance:**
+3. **Zero Trapped Cavities, 4-Stage CAD Export & BCM2712 Cache-Simulation Assurance:**
    - **Topological Void Guarantee (`b2 == 0`):** Enforces 6-way Jordan boundary flood filling (`JordanCavityEnforcer`) to guarantee strictly `0` trapped $\beta_2$ internal powder/coolant voids while preserving unobstructed `beta_1` helical cooling channels (`Omega_KOZ`) and divertor strike-plate armor tiles (`Omega_solid`).
    - **Structural & Numerical Receipts (`toposnail/results/stellarator_bionic_coupling_summary.json`):** Achieves an **86.53% compliance reduction** ($J / J_{\mathrm{SIMP}} = 0.1347$, reducing initial compliance `0.02069` to `0.002786`), **99.70% binary crispness**, `0.0%` checkerboard defects, true recomputed equilibrium residual `r_eq = 9.30e-5 <= 1.0e-4`, and $\mathrm{SO}(6)$ rotor trace drift `7.11e-15`.
    - **4-Stage Bionic CAD Export:** Exports watertight 2-manifold `.STL` and `.OBJ` meshes across all 4 morphological stages (`stellarator_coil_divertor_s1..s4.{stl,obj}`).
-   - **Broadcom BCM2712 Cortex-A76 Cache Telemetry (`results/bcm2712_cache_receipts.json`):** Executes inside the 64-byte aligned `#![no_std]` Rust `TopoStateArena` (`1,472,448 B` = `1.40 MB` < `1.50 MB` SRAM budget) with **`0` dynamic heap allocations** and a verified **`0.04601%` LLd cache miss rate** (`< 0.100%` hard target) across 50,000,000 memory references.
+   - **Broadcom BCM2712 Cortex-A76 Cache Simulation (`toposnail/results/bcm2712_cache_receipts.json`):** Deterministic trace-driven L1d/L2/L3 cache simulation (not bare-metal hardware profiling) of the 64-byte aligned `#![no_std]` Rust `TopoStateArena` (`1,472,448 B` = `1.40 MB` < `1.50 MB` SRAM budget) verifies **`0` dynamic heap allocations** and a **`0.04601%` simulated LLd cache miss rate** (`< 0.100%` target) across 50,000,000 memory references.
 
 ---
 
-## 12. Portable 3D CAD/CAE WebGL Workstation (`studio/bmhd_portable_studio.html`)
+## 12. Portable 3D CAD/CAE HTML5 Canvas Workstation (`studio/bmhd_portable_studio.html`)
 
-The package includes a zero-install, single-file interactive 3D WebGL/Canvas CAE workstation (`studio/bmhd_portable_studio.html`, `v0.4.0`):
+The package includes a zero-install, single-file interactive 3D HTML5 2D Canvas CAE workstation (`studio/bmhd_portable_studio.html`, `v0.4.0`):
 
 ![BMHD Portable Studio — SPEC Beltrami Shells & Field Strength |B|](results/studio_screenshot_spec_islands.png)
 

@@ -207,7 +207,7 @@ which reduces identically to static MRxMHD $(\tilde{\mu_i} = \mu_i)$ at zero Mac
 - **Qu, Hudson, Dewar, Loizu & Hole (2021):** See [https://arxiv.org/abs/2108.02056](https://arxiv.org/abs/2108.02056). Because both Beltrami current $\mathbf{J}$ and field-aligned velocity $\mathbf{v}$ are collinear with $\mathbf{B}$, the Lorentz and Euler Lamb cross-product forces $B_{W_{\mathrm{LC}}}(\alpha \mathbf{B}, \mathbf{B})$ vanish identically (`0.00e+0` error), and the interface jump condition generalizes to the exact **Flow-MRxMHD Bernoulli Jump Conservation Law**:
 
 ```math
-\left\llbracket p_i + \frac{1}{2}\left(1 + M_i^2\right) B_i^2 \right\rrbracket = 0 \quad \text{on } I_i
+\left\lbrack\!\left\lbrack p_i + \frac{1}{2}\left(1 + M_i^2\right) B_i^2 \right\rbrack\!\right\rbrack = 0 \quad \text{on } I_i
 ```
 
 - **Kumar, Loizu, Hole, Qu, Hudson & Dewar (2022):** See [https://arxiv.org/abs/2209.05003](https://arxiv.org/abs/2209.05003). Enforces PDE ellipticity ($1 - M_i^2 \gt 0$) and the KAM Diophantine non-resonance barrier guard on interface rotational transforms:
@@ -306,9 +306,9 @@ Across all 5 canonical plasma scenarios at $\mathrm{SNR} = 20\text{ dB}$, `Blind
 
 ---
 
-## 9. 3D CAD/CAE WebGL Workstation Architecture (`bmhd/studio.py` v0.4.0)
+## 9. 3D CAD/CAE HTML5 Canvas Workstation Architecture (`bmhd/studio.py` v0.4.0)
 
-`bmhd/studio.py` compiles a single-file, zero-external-network HTML5/WebGL workstation (`studio/bmhd_portable_studio.html`) containing all 5 pre-computed 3D plasma scenarios, 40 diagnostic sightline trajectories, Poincaré maps, radial profiles, 8-card analytical invariants, and 8-baseline Mode B scorecards:
+`bmhd/studio.py` compiles a single-file, zero-external-network HTML5 2D Canvas workstation (`studio/bmhd_portable_studio.html`) containing all 5 pre-computed 3D plasma scenarios, 40 diagnostic sightline trajectories, Poincaré maps, radial profiles, 8-card analytical invariants, and 8-baseline Mode B scorecards:
 
 - **4 Selectable 3D Render Modes:** `hybrid_torus` (stepped-cutaway 3D nested toroidal flux shells $\psi \in \{0.16, 0.52, 0.90\}$ with chair-cut poloidal cross-section end-caps and elliptical-clipped slicer planes), `flux_shells`, `voxel_slicer`, and `field_lines` (3D helical $\mathbf{B}$-field streamlines and 3D modular coils).
 - **6 CAD Camera Presets & Projection Modes:** `ISO`, `TOP Z+`, `FRONT`, `SIDE`, `THROAT`, and `CHORD` camera presets, Perspective/Orthographic (`PERSP`/`ORTHO`) toggle, 60 FPS turntable `ORBIT`, interactive 3D orientation triad gizmo, vertical colorbar legend, and live hover voxel/cylindrical probe HUD.
@@ -351,7 +351,7 @@ Evaluated via `python scripts/evaluate_bmhd.py` and exported to `results/bmhd_st
 | `01_issan_nonsym_solovev_tau0` | 1.000 | **0** | N/A | N/A | N/A |
 | `02_issan_sheared_elliptic_tau1` | 1.000 | **0** | N/A | N/A | N/A |
 | `03_spec_magnetic_island_chain` | 1.000 | **0** | N/A | N/A | N/A |
-| `04_tokamak_elm_pellet_4d` | 1.000 | **0** (vs 3 legacy) | **0.34 px** ($\le 0.80\text{ px}$) | N/A | N/A |
+| `04_tokamak_elm_pellet_4d` | 1.000 | 0 (vs 3 legacy) | 0.34 px ($\le 0.80\text{ px}$) | N/A | N/A |
 | `05_beltrami_plasma_spallation_torch` | 1.000 | **0** | N/A | **100.0%** | **0.6599** (target 0.6599) |
 | **Overall Engine Summary** | **1.000** | **0** (vs 6 legacy) | **0.34 px** | **100.0%** | **0.6599** |
 
@@ -377,10 +377,10 @@ The closed-loop multi-physics bridge in `toposnail/stellarator_coupling.py` (Sce
 \boldsymbol\sigma_{\mathrm{therm}} = \mathbf C_{\mathrm{TTI}} : \boldsymbol\alpha \Delta T, \qquad \mathbf C_{\mathrm{TTI}} = \mathbf M(\mathbf R_e) \mathbf C_{\mathrm{VTI}} \mathbf M(\mathbf R_e)^\top
 ```
 
-3. **Topological Void Guarantee (`b2 == 0`), 4-Stage CAD Export & BCM2712 Cache Assurance:**
+3. **Topological Void Guarantee (`b2 == 0`), 4-Stage CAD Export & BCM2712 Cache-Simulation Assurance:**
    - **Zero Trapped Cavities:** `JordanCavityEnforcer` verifies strictly `0` trapped $\beta_2$ internal cavities (`b2_trapped_cavities == 0`) via 6-way boundary flood filling while preserving open `beta_1` helical cooling channels (`Omega_KOZ`).
    - **Coupling Verification Receipts (`toposnail/results/stellarator_bionic_coupling_summary.json`):** Achieves **86.53% compliance reduction** ($J / J_{\mathrm{SIMP}} = 0.1347$), **99.70% binary crispness**, `0.0%` checkerboard defects, true equilibrium residual `r_eq = 9.30e-5 <= 1.0e-4`, $\mathrm{SO}(6)$ trace drift `7.11e-15`, and exports 4-stage watertight `.STL` and `.OBJ` CAD meshes (`stellarator_coil_divertor_s1..s4.{stl,obj}`).
-   - **BCM2712 Cortex-A76 Cache Telemetry (`results/bcm2712_cache_receipts.json`):** Executes in `TopoStateArena` (`1,472,448 B` < `1.50 MB` SRAM, 64-byte aligned) with **`0` dynamic heap allocations** and a **`0.04601%` LLd cache miss rate** (`< 0.100%` limit) across 50,000,000 memory references.
+   - **BCM2712 Cortex-A76 Cache Simulation (`toposnail/results/bcm2712_cache_receipts.json`):** Deterministic trace-driven L1d/L2/L3 cache simulation (not bare-metal hardware profiling) of `TopoStateArena` (`1,472,448 B` < `1.50 MB` SRAM budget, 64-byte aligned) verifies **`0` dynamic heap allocations** and a **`0.04601%` simulated LLd cache miss rate** (`< 0.100%` limit) across 50,000,000 memory references.
 
 ---
 

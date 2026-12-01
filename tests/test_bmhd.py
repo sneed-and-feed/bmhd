@@ -12,7 +12,7 @@ Verifies:
 8. test_heap_memory_ceiling: Peak heap memory strictly < 35 MB under tracemalloc.
 9. test_mode_b_blind_reconstruction: Blind sparse-chord reconstruction at SNR = 20 dB across 8 methods.
 10. test_mode_b_blind_bmhd_dominance: BlindBMHD outperforms all 7 competing baselines across all 4 metrics on Scenarios 01 & 02.
-11. test_studio_v020_export_and_controls: Portable HTML5/WebGL Studio v0.4.0 3D view controls, multi-tab diagnostics, and zero-network isolation.
+11. test_studio_v020_export_and_controls: Portable HTML5 Canvas Studio v0.4.0 3D view controls, multi-tab diagnostics, and zero-network isolation.
 12. test_pillar_b_flow_mrxmhd_and_kam_guard: Flow-MRxMHD Theorem 2.9 invariants and SteppedPressureBeltramiTriad.evaluate_volume.
 13. test_pillar_c_near_axis_and_sheared_iota: Non-stellarator-symmetric near-axis twist sigma(0), magnetic well V''(psi), maximum-J, and Family 2 shear.
 14. test_pillar_a_nonnegative_log_gp_and_change_point: NonNegativeLogGP strict [0, 1] bounds and BlindBMHD change-point kernel.
